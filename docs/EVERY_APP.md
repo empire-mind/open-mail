@@ -72,7 +72,7 @@ pnpm everyapp dev                 # or: pnpm everyapp dev --port 8801
 | `pnpm check:deploy` | What `everyapp deploy` checks before it uploads, offline, through the installed CLI's `everyapp release --json` (logins hidden; you set nothing): the manifest against the CLI's strict schema (and that it declares `email.inbound`), a production `cf build` for the build's placeholder Worker (`every-hosted--sentinel`, which a deploy replaces), the CLI's Build Output policy, and the built Worker's bindings (no `ai`, no `send_email`, no triggers, the bucket and audience named after the Worker, `AI_PROVIDER` at its build default, empty), and that the manifest asks for `ai.chat` |
 | `pnpm check:runbook` | Every setting this runbook tells you to set with `everyapp secret set` is a Gateway setting the command accepts, by the SDK's own list, and none would be taken for an app secret (offline) |
 
-**CI.** The venue has no CI. Its `link:` dependencies need the platform checkout beside it, so a hosted runner can't install it as is. When the SDK and CLI are published again, switch the links to versions and run the commands above in CI.
+**CI.** The EmpireMind fork runs the five commands above on pull requests and branch pushes, using the published SDK and CLI versions pinned in `package.json`. Dependencies install with `--frozen-lockfile --ignore-scripts`; the runner has no provider secrets and uses an empty `XDG_CONFIG_HOME`. The release workflow separately packages an artifact without publishing from this fork. See [source maintenance and release policy](maintainers/empiremind-source.md).
 
 ## Verified locally
 
@@ -282,7 +282,6 @@ The checklist is in `TODO.md` under "Check on the first live deploy", each item 
 - **Per-mailbox permissions.** Anyone in the organization can use every mailbox. That is upstream's model, with the gateway's organization in place of the Access policy.
 - **Deleting a mailbox** removes its settings only. Its Durable Object data and R2 attachments stay (an upstream TODO).
 - **The `EMAIL_ADDRESSES` allowlist** is off (`[]`); organization roles replace it.
-- **CI**: see "Tests and checks".
 
 **Known limitations**
 
