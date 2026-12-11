@@ -2,6 +2,8 @@
 
 ## Decide
 
+- [ ] **EmpireMind source checks and release boundary.** Run the existing offline checks on pull requests and branch pushes, and retain release artifacts with read-only repository permissions. Publishing is limited to the exact `every-app/open-mail` upstream repository; EmpireMind publishing stays disabled until a separate release process is reviewed. Alternative: add an explicitly authorised manual release workflow with its own release and tag controls.
+
 Optic round 3 (OpenSEO #1468 at bc69d61b, with #1471, 2026-12-09):
 
 - [ ] **What floats is frosted; nothing refracts.** Menus, dialogs, the selection dock, Settings' save bar and the compose and agent windows are OpenSEO's frost: a blur, a sheen and a rim. The lens filters and `glass.ts` are gone. Default taken: the windows take the frost of OpenSEO's floating bars. Alternative: the dialogs' plainer face (`--o-float-face`, no sheen).

@@ -1,5 +1,9 @@
 # OpenMail
 
+This is the [EmpireMind source fork](https://github.com/empire-mind/open-mail) of
+[every-app/open-mail](https://github.com/every-app/open-mail). See the
+[source maintenance and release policy](docs/maintainers/empiremind-source.md).
+
 > **An inbox where an AI agent drafts your replies and you hit send.**
 >
 > Mail on your own domain arrives through Cloudflare Email Routing. The agent reads each new message and drafts a reply; nothing goes out until you confirm.
