@@ -278,6 +278,12 @@ describe("the Gmail routes", () => {
 		const address = `routes-${Date.now()}-${count++}@example.com`;
 		const gmail = fakeGmail(address);
 		const binding = { EVERY_APP_GATEWAY: gateway(gmail, null) };
+		// Only this mailbox's sync uses the SDK's local twin, without a token.
+		// Keep the shared worker env and the route's gateway binding unchanged.
+		await runInDurableObject(sync(address), (instance: GmailSync) => {
+			const syncEnv = (instance as unknown as { env: object }).env;
+			Object.assign(instance, { env: { ...syncEnv, EVERYAPP_DEV: "1" } });
+		});
 		const created = await call("POST", "/api/v1/gmail/mailboxes", owner, binding);
 		expect(created.status).toBe(201);
 		expect(created.body).toMatchObject({ id: address, email: address, settings: { provider: "gmail", ownerId: owner.id } });
